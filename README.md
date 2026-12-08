@@ -5,7 +5,7 @@
 # CleanYourLaptop
 
 **Vibecode your Windows laptop in ~15 minutes.**  
-Fewer Windows ads. Faster feel. YouTube/web ad blocking. Optional full Mac-style desktop — with one-command restore.
+Fewer Windows ads. Faster feel. YouTube/web ad blocking. Optional full Mac-style desktop - with one-command restore.
 
 Inspired by [CleanYourTV / tv-vibehack](https://github.com/Gathin23/cleanyourtv): clone → paste one prompt → answer a short checklist → done.
 
@@ -37,7 +37,7 @@ Inspired by [CleanYourTV / tv-vibehack](https://github.com/Gathin23/cleanyourtv)
 
 ---
 
-## Quick start (coding assistant — viral path)
+## Quick start (coding assistant - viral path)
 
 | Step | Do this |
 |---|---|
