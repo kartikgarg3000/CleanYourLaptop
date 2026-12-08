@@ -100,7 +100,7 @@ See [`docs/oem/README.md`](docs/oem/README.md).
 
 ---
 
-## How it works (like CleanYourTV)
+## How it works
 
 <p align="center">
   <img src="docs/images/how-it-works.jpg" alt="One prompt. Your coding agent does the rest." width="100%" />
