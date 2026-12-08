@@ -1,0 +1,12 @@
+{
+  "id": "lg",
+  "name": "LG",
+  "matchManufacturer": ["LG*", "LG Electronics*"],
+  "doc": "docs/oem/lg.md",
+  "apps": [
+    { "id": "LGElectronics.LGMonitorApp", "kind": "appx", "title": "LG Monitor App Installer", "risk": "ask", "note": "May return via Windows Update when an LG monitor is plugged in." },
+    { "id": "*LG Update*", "kind": "win32", "title": "LG Update / Care", "risk": "ask", "note": "Support hub on gram / LG laptops." },
+    { "id": "*LG Control*", "kind": "win32-or-appx", "title": "LG Control Center", "risk": "ask", "note": "Power / display helpers." },
+    { "id": "*DTS*", "kind": "win32", "title": "DTS audio (bundled)", "risk": "ask", "note": "Keep if you use DTS profiles." }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "samsung",
+  "name": "Samsung",
+  "matchManufacturer": ["SAMSUNG*", "Samsung*"],
+  "doc": "docs/oem/samsung.md",
+  "apps": [
+    { "id": "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome", "kind": "appx", "title": "Galaxy Book Experience / Welcome", "risk": "promo", "note": "Onboarding / feature promo." },
+    { "id": "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare", "kind": "appx", "title": "Samsung Quick Share", "risk": "ask", "note": "Keep if you share with Galaxy phones." },
+    { "id": "SAMSUNGELECTRONICSCoLtd.SamsungFlux", "kind": "appx", "title": "Samsung Flow", "risk": "ask", "note": "Phone continuity." },
+    { "id": "SAMSUNGELECTRONICSCO.LTD.PCGallery", "kind": "appx", "title": "Samsung Gallery", "risk": "ask", "note": "Photos app alternate." },
+    { "id": "SAMSUNGELECTRONICSCoLtd.SamsungNotes", "kind": "appx", "title": "Samsung Notes", "risk": "ask", "note": "Keep on pen devices if you use it." },
+    { "id": "SAMSUNGELECTRONICSCO.LTD.SamsungStudio", "kind": "appx", "title": "Samsung Studio", "risk": "ask", "note": "Video editor." },
+    { "id": "SAMSUNGELECTRONICSCO.LTD.SamsungScreenRecording", "kind": "appx", "title": "Samsung Screen Recorder", "risk": "ask", "note": "Optional; Win+G also records." },
+    { "id": "SAMSUNGELECTRONICSCO.LTD.Bixby", "kind": "appx", "title": "Bixby", "risk": "promo", "note": "Voice assistant promo on Galaxy Book." },
+    { "id": "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows", "kind": "appx", "title": "SmartThings", "risk": "ask", "note": "Keep if you run Samsung smart home." },
+    { "id": "SAMSUNGELECTRONICSCoLtd.MultiControl", "kind": "appx", "title": "Samsung Multi control", "risk": "ask", "note": "KB/mouse across Galaxy devices." },
+    { "id": "SAMSUNGELECTRONICSCoLtd.SecondScreen", "kind": "appx", "title": "Samsung Second screen", "risk": "ask", "note": "Use tablet as display." },
+    { "id": "SAMSUNGELECTRONICSCO.LTD.PENUP", "kind": "appx", "title": "PENUP", "risk": "promo", "note": "Drawing community app." },
+    { "id": "Sidia.LiveWallpaper", "kind": "appx", "title": "Samsung Live Wallpaper", "risk": "promo", "note": "Animated wallpapers." },
+    { "id": "*Samsung Settings*", "kind": "win32-or-appx", "title": "Samsung Settings", "risk": "keep", "note": "Device-specific controls — usually keep." },
+    { "id": "*Samsung Update*", "kind": "win32", "title": "Samsung Update", "risk": "ask", "note": "Driver/firmware channel." }
+  ]
+}

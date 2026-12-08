@@ -1,0 +1,8 @@
+{
+  "id": "full",
+  "name": "Full stack",
+  "script": "scripts/apply-full.ps1",
+  "description": "Mac-shell + Adblock one-shot viral path",
+  "includes": ["mac-shell", "adblock"],
+  "requiresAck": ["IApproveMacShellDownload", "IApproveAdblock"]
+}

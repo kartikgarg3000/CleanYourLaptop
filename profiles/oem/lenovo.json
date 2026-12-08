@@ -1,0 +1,18 @@
+{
+  "id": "lenovo",
+  "name": "Lenovo",
+  "matchManufacturer": ["LENOVO*", "Lenovo*"],
+  "doc": "docs/oem/lenovo.md",
+  "apps": [
+    { "id": "E046963F.LenovoCompanion", "kind": "appx", "title": "Lenovo Vantage", "risk": "ask", "note": "Updates, battery, Fn keys — many keep this." },
+    { "id": "LenovoCompanyLimited.LenovoVantageService", "kind": "appx", "title": "Lenovo Vantage Service", "risk": "ask", "note": "Background piece for Vantage; remove only with Vantage." },
+    { "id": "E0469640.SmartAppearance", "kind": "appx", "title": "Lenovo Smart Appearance", "risk": "ask", "note": "Camera beauty / blur effects." },
+    { "id": "*Lenovo Now*", "kind": "win32-or-appx", "title": "Lenovo Now / Tips", "risk": "promo", "note": "Tips and offers." },
+    { "id": "*Lenovo Utility*", "kind": "win32", "title": "Lenovo Utility", "risk": "ask", "note": "Hotkey helpers on some models." },
+    { "id": "*ImController*", "kind": "win32", "title": "Lenovo ImController", "risk": "ask", "note": "Component framework; removing can break Vantage pieces." },
+    { "id": "*Lenovo Quick Clean*", "kind": "win32-or-appx", "title": "Lenovo Quick Clean", "risk": "ask", "note": "Locks input for cleaning." },
+    { "id": "*Smart Performance*", "kind": "win32-or-appx", "title": "Lenovo Smart Performance / Ai", "risk": "promo", "note": "Optimizer upsell on some consumer models." },
+    { "id": "*Dolby*", "kind": "win32-or-appx", "title": "Dolby Audio / Vision apps", "risk": "ask", "note": "Keep if you use Dolby profiles." },
+    { "id": "*Nerve Center*", "kind": "win32-or-appx", "title": "Legion Nerve Center / Toolkit", "risk": "ask", "note": "Keep on Legion gaming laptops." }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "microsoft",
+  "name": "Microsoft Surface / Microsoft-branded",
+  "matchManufacturer": ["Microsoft*"],
+  "doc": "docs/oem/microsoft.md",
+  "apps": [
+    { "id": "Microsoft.SurfaceHub", "kind": "appx", "title": "Surface app", "risk": "keep", "note": "Charging / device settings on Surface — usually keep." },
+    { "id": "Microsoft.Getstarted", "kind": "appx", "title": "Tips", "risk": "promo", "note": "Tips app." },
+    { "id": "Microsoft.MicrosoftOfficeHub", "kind": "appx", "title": "Microsoft 365 Copilot / Office Hub", "risk": "ask", "note": "Upsell hub; keep if you live in M365." },
+    { "id": "Microsoft.XboxApp", "kind": "appx", "title": "Xbox Console Companion (legacy)", "risk": "promo", "note": "Old companion; optional." },
+    { "id": "Microsoft.GamingApp", "kind": "appx", "title": "Xbox app", "risk": "ask", "note": "Keep for Game Pass / Store games." },
+    { "id": "Microsoft.YourPhone", "kind": "appx", "title": "Phone Link", "risk": "ask", "note": "Keep if you mirror phone." },
+    { "id": "MicrosoftWindows.Client.WebExperience", "kind": "appx", "title": "Widgets web experience", "risk": "ask", "note": "Feeds/widgets stack — often removed with Clean profile UI toggles." }
+  ]
+}

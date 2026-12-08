@@ -1,0 +1,15 @@
+{
+  "id": "acer",
+  "name": "Acer",
+  "matchManufacturer": ["Acer*"],
+  "doc": "docs/oem/acer.md",
+  "apps": [
+    { "id": "AcerIncorporated.AcerCareCenterS", "kind": "appx", "title": "Acer Care Center", "risk": "ask", "note": "Diagnostics / maintenance hub." },
+    { "id": "AcerIncorporated.AcerRegistration", "kind": "appx", "title": "Acer Registration", "risk": "promo", "note": "Registration nag — usually safe to remove." },
+    { "id": "*Acer Collection*", "kind": "win32-or-appx", "title": "Acer Collection / Portal", "risk": "promo", "note": "Offers and tips." },
+    { "id": "*Quick Access*", "kind": "win32", "title": "Acer Quick Access", "risk": "ask", "note": "Hotkeys / modes on some models." },
+    { "id": "*PredatorSense*", "kind": "win32-or-appx", "title": "PredatorSense", "risk": "ask", "note": "Keep on Predator gaming laptops." },
+    { "id": "*NitroSense*", "kind": "win32-or-appx", "title": "NitroSense", "risk": "ask", "note": "Keep on Nitro gaming laptops." },
+    { "id": "*User Experience Improvement*", "kind": "win32", "title": "Acer UEIP / telemetry helpers", "risk": "promo", "note": "Telemetry / feedback." }
+  ]
+}

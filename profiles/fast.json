@@ -1,0 +1,13 @@
+{
+  "id": "fast",
+  "name": "Fast",
+  "script": "scripts/apply-fast.ps1",
+  "description": "Clean plus light snappiness tweaks and startup visibility. Does not auto-kill startup apps.",
+  "includes": ["clean"],
+  "defaults": {
+    "keepWidgets": false,
+    "disableCopilot": false,
+    "keepOneDrive": true,
+    "keepEdge": true
+  }
+}

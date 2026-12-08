@@ -1,0 +1,31 @@
+{
+  "id": "common-trials",
+  "name": "Common trialware (any brand)",
+  "matchManufacturer": ["*"],
+  "apps": [
+    { "id": "McAfee*", "kind": "win32-or-appx", "title": "McAfee trial / LiveSafe", "risk": "promo", "note": "Security trial; Windows Defender is enough for most people." },
+    { "id": "Norton*", "kind": "win32-or-appx", "title": "Norton trial", "risk": "promo", "note": "Antivirus upsell." },
+    { "id": "WildTangent*", "kind": "win32-or-appx", "title": "WildTangent Games", "risk": "promo", "note": "Game portal / ads." },
+    { "id": "Booking.com*", "kind": "appx", "title": "Booking.com", "risk": "promo", "note": "Travel promo app." },
+    { "id": "king.com.CandyCrush*", "kind": "appx", "title": "Candy Crush", "risk": "promo", "note": "Preinstalled game." },
+    { "id": "king.com.BubbleWitch*", "kind": "appx", "title": "Bubble Witch", "risk": "promo", "note": "Preinstalled game." },
+    { "id": "DisneyMagicKingdoms", "kind": "appx", "title": "Disney Magic Kingdoms", "risk": "promo", "note": "Preinstalled game." },
+    { "id": "HiddenCity*", "kind": "appx", "title": "Hidden City", "risk": "promo", "note": "Preinstalled game." },
+    { "id": "MarchofEmpires*", "kind": "appx", "title": "March of Empires", "risk": "promo", "note": "Preinstalled game." },
+    { "id": "FarmVille*", "kind": "appx", "title": "FarmVille", "risk": "promo", "note": "Preinstalled game." },
+    { "id": "Asphalt8*", "kind": "appx", "title": "Asphalt 8", "risk": "promo", "note": "Preinstalled game." },
+    { "id": "CaesarsSlots*", "kind": "appx", "title": "Caesars Casino", "risk": "promo", "note": "Preinstalled game." },
+    { "id": "COOKINGFEVER*", "kind": "appx", "title": "Cooking Fever", "risk": "promo", "note": "Preinstalled game." },
+    { "id": "CyberLinkMediaSuite*", "kind": "appx", "title": "CyberLink Media Suite", "risk": "promo", "note": "OEM media trial suite." },
+    { "id": "SpotifyAB.SpotifyMusic", "kind": "appx", "title": "Spotify (preinstall)", "risk": "ask", "note": "Keep if you use Spotify." },
+    { "id": "Amazon.com.Amazon", "kind": "appx", "title": "Amazon Shopping", "risk": "promo", "note": "Shopping promo." },
+    { "id": "AmazonVideo.PrimeVideo", "kind": "appx", "title": "Prime Video", "risk": "ask", "note": "Keep if you stream with it." },
+    { "id": "Disney.37853FC22B2CE", "kind": "appx", "title": "Disney+", "risk": "ask", "note": "Keep if you stream with it." },
+    { "id": "Netflix*", "kind": "appx", "title": "Netflix", "risk": "ask", "note": "Often preinstalled; keep if used." },
+    { "id": "TikTok*", "kind": "appx", "title": "TikTok", "risk": "ask", "note": "Keep only if you use it." },
+    { "id": "FACEBOOK.FACEBOOK", "kind": "appx", "title": "Facebook", "risk": "promo", "note": "Social promo app." },
+    { "id": "Facebook.Instagram", "kind": "appx", "title": "Instagram", "risk": "ask", "note": "Keep if you use it." },
+    { "id": "LinkedInforWindows", "kind": "appx", "title": "LinkedIn", "risk": "ask", "note": "Keep if you use it." },
+    { "id": "WinZipUniversal*", "kind": "appx", "title": "WinZip Universal", "risk": "promo", "note": "Zip trial; Windows can extract zip/7z natively enough for most." }
+  ]
+}

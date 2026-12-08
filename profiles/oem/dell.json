@@ -1,0 +1,18 @@
+{
+  "id": "dell",
+  "name": "Dell",
+  "matchManufacturer": ["Dell*", "Dell Inc*"],
+  "doc": "docs/oem/dell.md",
+  "apps": [
+    { "id": "DellInc.DellSupportAssistforPCs", "kind": "appx", "title": "Dell SupportAssist", "risk": "ask", "note": "Diagnostics/updates; noisy for many, useful before warranty visits." },
+    { "id": "DellInc.DellDigitalDelivery", "kind": "appx", "title": "Dell Digital Delivery", "risk": "promo", "note": "Delivers pre-purchased software; usually safe after setup." },
+    { "id": "DellInc.DellMobileConnect", "kind": "appx", "title": "Dell Mobile Connect", "risk": "promo", "note": "Phone link (discontinued-ish); use Phone Link if needed." },
+    { "id": "DellInc.DellOptimizer*", "kind": "appx", "title": "Dell Optimizer", "risk": "ask", "note": "Performance profiles; keep on Precision/XPS if you use it." },
+    { "id": "DellInc.MyDell*", "kind": "appx", "title": "My Dell / Dell Hub", "risk": "ask", "note": "Device hub; optional." },
+    { "id": "*Dell*CustomerConnect*", "kind": "win32-or-appx", "title": "Dell Customer Connect", "risk": "promo", "note": "Surveys / marketing." },
+    { "id": "*Dell*Update*", "kind": "win32", "title": "Dell Update", "risk": "ask", "note": "Driver updates; keep if you rely on it instead of Windows Update." },
+    { "id": "*SupportAssist*", "kind": "win32", "title": "SupportAssist (Win32)", "risk": "ask", "note": "Desktop service companion to the Store app." },
+    { "id": "*Dell*Power*Manager*", "kind": "win32-or-appx", "title": "Dell Power Manager", "risk": "keep", "note": "Battery charge limits — useful on laptops." },
+    { "id": "*Alienware*", "kind": "win32-or-appx", "title": "Alienware Command / Control", "risk": "ask", "note": "Keep on Alienware if you tune fans/RGB." }
+  ]
+}

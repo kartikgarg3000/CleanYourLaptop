@@ -1,0 +1,14 @@
+{
+  "id": "msi",
+  "name": "MSI",
+  "matchManufacturer": ["Micro-Star*", "MSI*", "Microstar*"],
+  "doc": "docs/oem/msi.md",
+  "apps": [
+    { "id": "9426MICRO-STARINTERNATION.MSICenter", "kind": "appx", "title": "MSI Center", "risk": "ask", "note": "Fans, performance, RGB — keep if you tune the laptop." },
+    { "id": "9426MICRO-STARINTERNATION.BusinessCenter", "kind": "appx", "title": "MSI Center Pro", "risk": "ask", "note": "Business/pro variant of MSI Center." },
+    { "id": "*Dragon Center*", "kind": "win32", "title": "Dragon Center (legacy)", "risk": "ask", "note": "Older hub; superseded by MSI Center on newer models." },
+    { "id": "*MSI App Player*", "kind": "win32-or-appx", "title": "MSI App Player", "risk": "promo", "note": "Android emulator promo — heavy." },
+    { "id": "*Nahimic*", "kind": "win32", "title": "Nahimic audio", "risk": "ask", "note": "Audio effects; keep if you use them." },
+    { "id": "*SteelSeries*", "kind": "win32", "title": "SteelSeries tools (bundled)", "risk": "ask", "note": "Often bundled on gaming models." }
+  ]
+}

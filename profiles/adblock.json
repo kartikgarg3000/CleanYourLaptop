@@ -1,0 +1,18 @@
+{
+  "id": "adblock",
+  "name": "Adblock",
+  "script": "scripts/apply-adblock.ps1",
+  "description": "Force-install uBlock Origin (Edge/Firefox) and uBlock Origin Lite (Chrome); optional AdGuard DNS. Best for youtube.com in the browser. Not YouTube apps.",
+  "requiresAck": "IApproveAdblock",
+  "requiresAdmin": true,
+  "defaults": {
+    "skipDns": false,
+    "dnsOnly": false
+  },
+  "engines": {
+    "edge": "odfafepnkmbhccpbejgmiehpchacaeak",
+    "chromeLite": "ddkjiahejlhfcafbddmgiahcphecmpfh",
+    "firefox": "uBlock0@raymondhill.net",
+    "dns": ["94.140.14.14", "94.140.15.15"]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "hp",
+  "name": "HP",
+  "matchManufacturer": ["HP*", "Hewlett-Packard*", "Hewlett Packard*"],
+  "doc": "docs/oem/hp.md",
+  "apps": [
+    { "id": "AD2F1837.HPSupportAssistant", "kind": "appx", "title": "HP Support Assistant", "risk": "ask", "note": "Support/updates; often runs in background." },
+    { "id": "AD2F1837.HPJumpStarts", "kind": "appx", "title": "HP JumpStarts", "risk": "promo", "note": "Setup + app recommendations." },
+    { "id": "AD2F1837.HPRegistration", "kind": "appx", "title": "HP Registration", "risk": "promo", "note": "Product registration nag." },
+    { "id": "AD2F1837.HPWelcome", "kind": "appx", "title": "HP Welcome", "risk": "promo", "note": "Welcome / tips shell." },
+    { "id": "AD2F1837.myHP", "kind": "appx", "title": "myHP", "risk": "ask", "note": "Device hub; optional for many." },
+    { "id": "AD2F1837.HPAIExperienceCenter", "kind": "appx", "title": "HP AI Experience Center", "risk": "promo", "note": "AI PC promo hub." },
+    { "id": "AD2F1837.HPConnectedMusic", "kind": "appx", "title": "HP Connected Music", "risk": "promo", "note": "Legacy music promo." },
+    { "id": "AD2F1837.HPConnectedPhotopoweredbySnapfish", "kind": "appx", "title": "HP Connected Photo", "risk": "promo", "note": "Snapfish promo." },
+    { "id": "AD2F1837.HPDesktopSupportUtilities", "kind": "appx", "title": "HP Desktop Support Utilities", "risk": "ask", "note": "Model/serial helper." },
+    { "id": "AD2F1837.HPEasyClean", "kind": "appx", "title": "HP Easy Clean", "risk": "ask", "note": "Locks input to wipe the keyboard — niche." },
+    { "id": "AD2F1837.HPFileViewer", "kind": "appx", "title": "HP File Viewer", "risk": "promo", "note": "Usually redundant." },
+    { "id": "AD2F1837.HPPCHardwareDiagnosticsWindows", "kind": "appx", "title": "HP PC Hardware Diagnostics", "risk": "keep", "note": "Useful before warranty / RMA." },
+    { "id": "AD2F1837.HPPowerManager", "kind": "appx", "title": "HP Power Manager", "risk": "keep", "note": "Battery health / charge limits." },
+    { "id": "AD2F1837.HPPrinterControl", "kind": "appx", "title": "HP Smart", "risk": "ask", "note": "Keep if you use an HP printer." },
+    { "id": "AD2F1837.HPPrivacySettings", "kind": "appx", "title": "HP Privacy Settings", "risk": "promo", "note": "HP app privacy panel." },
+    { "id": "AD2F1837.HPQuickDrop", "kind": "appx", "title": "HP QuickDrop", "risk": "promo", "note": "File transfer; often unused." },
+    { "id": "AD2F1837.HPQuickTouch", "kind": "appx", "title": "HP QuickTouch", "risk": "ask", "note": "Hardware helper; model-specific." },
+    { "id": "AD2F1837.HPSureShieldAI", "kind": "appx", "title": "HP Sure Shield AI", "risk": "ask", "note": "Vendor security add-on." },
+    { "id": "AD2F1837.HPSystemInformation", "kind": "appx", "title": "HP System Information", "risk": "ask", "note": "Model/BIOS info." },
+    { "id": "AD2F1837.HPWorkWell", "kind": "appx", "title": "HP WorkWell", "risk": "promo", "note": "Break reminders promo." },
+    { "id": "AD2F1837.OMENCommandCenter", "kind": "appx", "title": "OMEN Gaming Hub", "risk": "ask", "note": "Keep on OMEN if you tune performance/RGB." },
+    { "id": "*HP Documentation*", "kind": "win32", "title": "HP Documentation", "risk": "promo", "note": "Offline manuals." },
+    { "id": "*HP Audio*", "kind": "win32", "title": "HP Audio Switch / Bang & Olufsen", "risk": "ask", "note": "Keep if audio profiles break without it." }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "asus",
+  "name": "ASUS",
+  "matchManufacturer": ["ASUS*", "ASUSTeK*"],
+  "doc": "docs/oem/asus.md",
+  "apps": [
+    { "id": "B9ECED6F.ASUSPCAssistant", "kind": "appx", "title": "MyASUS", "risk": "ask", "note": "Diagnostics, battery, support — keep if you use hardware controls." },
+    { "id": "B9ECED6F.Glidex", "kind": "appx", "title": "ASUS GlideX", "risk": "ask", "note": "Screen share / file transfer across devices." },
+    { "id": "B9ECED6F.ScreenPadMaster", "kind": "appx", "title": "ASUS ScreenXpert / ScreenPad", "risk": "keep", "note": "Keep on ScreenPad / Zenbook Duo layouts." },
+    { "id": "*Armoury Crate*", "kind": "win32-or-appx", "title": "Armoury Crate", "risk": "ask", "note": "Keep on ROG/TUF for fans/RGB/performance modes." },
+    { "id": "*ASUS Live Update*", "kind": "win32", "title": "ASUS Live Update", "risk": "ask", "note": "Driver updater; optional if Windows Update covers you." },
+    { "id": "*ASUS GiftBox*", "kind": "win32-or-appx", "title": "ASUS GiftBox", "risk": "promo", "note": "Offers / game vouchers." },
+    { "id": "*ASUS App*", "kind": "win32-or-appx", "title": "ASUS Apps (misc)", "risk": "ask", "note": "Match only what is installed; ask per item." },
+    { "id": "*AURA*", "kind": "win32", "title": "AURA / lighting services", "risk": "ask", "note": "RGB stack; keep if lights matter." }
+  ]
+}

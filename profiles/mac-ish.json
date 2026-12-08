@@ -1,0 +1,14 @@
+{
+  "id": "mac-ish",
+  "name": "Mac-ish",
+  "script": "scripts/apply-mac-ish.ps1",
+  "description": "Fast plus dark mode and centered taskbar. No Apple assets. Optional third-party dock is manual.",
+  "includes": ["fast"],
+  "defaults": {
+    "keepWidgets": false,
+    "disableCopilot": false,
+    "keepOneDrive": true,
+    "keepEdge": true,
+    "installDock": false
+  }
+}

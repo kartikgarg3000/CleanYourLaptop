@@ -1,0 +1,19 @@
+{
+  "id": "mac-shell",
+  "name": "Mac-shell",
+  "script": "scripts/apply-mac-shell.ps1",
+  "description": "TV-like conversion: Clean/Fast/Mac-ish polish plus gadgetcue/MacDock (menu bar, dock, Launchpad/Spotlight) and hidden Windows taskbar. Requires -IApproveMacShellDownload.",
+  "includes": ["mac-ish"],
+  "requiresAck": "IApproveMacShellDownload",
+  "engine": {
+    "name": "MacDock",
+    "repo": "gadgetcue/MacDock",
+    "installDir": "%LOCALAPPDATA%\\MacDock"
+  },
+  "defaults": {
+    "keepWidgets": false,
+    "disableCopilot": false,
+    "autostart": true,
+    "downloadAppleAssets": false
+  }
+}

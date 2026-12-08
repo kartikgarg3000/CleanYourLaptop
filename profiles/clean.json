@@ -1,0 +1,13 @@
+{
+  "id": "clean",
+  "name": "Clean",
+  "script": "scripts/apply-clean.ps1",
+  "description": "Reduce Start/Lock/Settings suggestion ads and tips. Optional Widgets/Copilot toggles.",
+  "includes": [],
+  "defaults": {
+    "keepWidgets": false,
+    "disableCopilot": false,
+    "keepOneDrive": true,
+    "keepEdge": true
+  }
+}
