@@ -53,7 +53,7 @@ Confirm `backups\<id>\` has `manifest.json`, registry exports, and `desktop-stat
 4. Keep **Copilot** entry? (default: ask)
 5. **OEM promo** removals if listed? (default: yes for `promo` only)
 6. **Mac-shell**: OK to download MacDock (SHA256) + silent `/S` install + hide taskbar + hide desktop icons + set repo wallpaper? (required for Mac UI)
-7. MacDock **start at logon**? (default: yes)
+7. MacDock **start at logon / survive reboot**? (default: **yes** — Mac look must persist until `restore.ps1`; silent MacDock `/S` leaves login start OFF so scripts must re-enable it)
 8. **Adblock**: OK to elevate + force-install uBlock + optional AdGuard DNS? (required for YouTube-in-browser)
 9. Remind me: not real macOS; restore with `.\scripts\restore.ps1` (backup does **not** undo)
 

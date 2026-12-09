@@ -1,10 +1,16 @@
-# MacDock full-shell helpers for CleanYourLaptop.
+﻿# MacDock full-shell helpers for CleanYourLaptop.
 # Dot-source after common.ps1
 # Network: only api.github.com + github.com release assets for gadgetcue/MacDock.
 
 $script:CylMacDockRepo = 'gadgetcue/MacDock'
 $script:CylMacDockInstallDir = Join-Path $env:LOCALAPPDATA 'MacDock'
+# Native MacDock Settings uses "MacDock"; we also keep a CleanYourLaptop-named entry.
 $script:CylMacDockRunName = 'CleanYourLaptop-MacDock'
+$script:CylMacDockNativeRunName = 'MacDock'
+$script:CylMacDockStartupLnkName = 'CleanYourLaptop-MacDock.lnk'
+$script:CylPersistDir = Join-Path $env:LOCALAPPDATA 'CleanYourLaptop'
+$script:CylPersistMarker = Join-Path $script:CylPersistDir 'active-mac-shell.json'
+$script:CylScheduledTaskName = 'CleanYourLaptop-MacShell'
 
 function Get-MacDockInstallDir {
     return $script:CylMacDockInstallDir
@@ -136,7 +142,8 @@ function Install-MacDockShell {
     }
     Write-Step "SHA256 OK ($actual)"
 
-    # Official silent flag: MacDock-Setup.exe /S (no wizard UI; start-at-login left off)
+    # Official silent flag: MacDock-Setup.exe /S (no wizard UI; start-at-login LEFT OFF).
+    # We re-enable persistence ourselves after install via Enable-MacDockAutostart.
     Write-Step "Silent-installing MacDock (MacDock-Setup.exe /S) -- no setup wizard..."
     Write-Host "Tip: run from a normal desktop PowerShell (not a sandboxed host) so per-user paths resolve." -ForegroundColor Yellow
     Write-Host "If Windows SmartScreen blocks once, click More info > Run anyway, then re-run apply-mac-shell." -ForegroundColor Yellow
@@ -197,19 +204,184 @@ function Stop-MacDockShell {
     Start-Sleep -Seconds 1
 }
 
-function Enable-MacDockAutostart {
+function Get-MacDockStartupFolder {
+    return (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Startup')
+}
+
+function Set-StartupApprovedEnabled {
+    param([Parameter(Mandatory)][string]$RunValueName)
+    # 0x02 = enabled in StartupApproved\Run (0x03 = disabled by user/Windows)
+    $approved = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
+    if (-not (Test-Path $approved)) {
+        New-Item -Path $approved -Force | Out-Null
+    }
+    $enabled = [byte[]](0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00)
+    New-ItemProperty -Path $approved -Name $RunValueName -PropertyType Binary -Value $enabled -Force | Out-Null
+}
+
+function Remove-StartupApprovedEntry {
+    param([Parameter(Mandatory)][string]$RunValueName)
+    $approved = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
+    if (Get-ItemProperty -Path $approved -Name $RunValueName -ErrorAction SilentlyContinue) {
+        Remove-ItemProperty -Path $approved -Name $RunValueName -ErrorAction SilentlyContinue
+    }
+}
+
+function Set-MacDockStartupShortcut {
     param([Parameter(Mandatory)][string]$ExePath)
+    $folder = Get-MacDockStartupFolder
+    if (-not (Test-Path $folder)) {
+        New-Item -ItemType Directory -Path $folder -Force | Out-Null
+    }
+    $lnkPath = Join-Path $folder $script:CylMacDockStartupLnkName
+    $wsh = New-Object -ComObject WScript.Shell
+    $shortcut = $wsh.CreateShortcut($lnkPath)
+    $shortcut.TargetPath = $ExePath
+    $shortcut.WorkingDirectory = Split-Path -Parent $ExePath
+    $shortcut.WindowStyle = 7
+    $shortcut.Description = 'CleanYourLaptop Mac-shell (MacDock) - persists until restore.ps1'
+    $shortcut.Save()
+    Write-Step "Startup shortcut: $lnkPath"
+}
+
+function Remove-MacDockStartupShortcut {
+    $lnkPath = Join-Path (Get-MacDockStartupFolder) $script:CylMacDockStartupLnkName
+    if (Test-Path $lnkPath) {
+        Remove-Item -Path $lnkPath -Force -ErrorAction SilentlyContinue
+        Write-Step "Startup shortcut removed."
+    }
+}
+
+function Register-MacShellLogonTask {
+    param([Parameter(Mandatory)][string]$ExePath)
+    $ensure = Join-Path $PSScriptRoot '..\ensure-mac-shell.ps1'
+    if (-not (Test-Path $ensure)) {
+        # When this lib is dot-sourced from scripts\, PSScriptRoot is scripts\lib
+        $ensure = Join-Path (Split-Path $PSScriptRoot -Parent) 'ensure-mac-shell.ps1'
+    }
+    $ensure = (Resolve-Path $ensure -ErrorAction SilentlyContinue)
+    if (-not $ensure) {
+        Write-Warning "ensure-mac-shell.ps1 missing; scheduled task will launch MacDock.exe directly."
+        $action = New-ScheduledTaskAction -Execute $ExePath
+    } else {
+        $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+        $action = New-ScheduledTaskAction -Execute $ps -Argument (
+            "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$ensure`""
+        )
+    }
+    $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+    $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+        -StartWhenAvailable -ExecutionTimeLimit ([TimeSpan]::Zero)
+    $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
+    try {
+        Register-ScheduledTask -TaskName $script:CylScheduledTaskName -Action $action -Trigger $trigger `
+            -Settings $settings -Principal $principal -Force | Out-Null
+        Write-Step "Logon task registered: $script:CylScheduledTaskName"
+    } catch {
+        Write-Warning "Could not register logon task (non-fatal): $($_.Exception.Message)"
+    }
+}
+
+function Unregister-MacShellLogonTask {
+    try {
+        if (Get-ScheduledTask -TaskName $script:CylScheduledTaskName -ErrorAction SilentlyContinue) {
+            Unregister-ScheduledTask -TaskName $script:CylScheduledTaskName -Confirm:$false -ErrorAction Stop
+            Write-Step "Logon task removed: $script:CylScheduledTaskName"
+        }
+    } catch {
+        Write-Warning "Could not remove logon task: $($_.Exception.Message)"
+    }
+}
+
+function Save-MacShellPersistMarker {
+    param(
+        [Parameter(Mandatory)][string]$ExePath,
+        [string]$BackupDir
+    )
+    if (-not (Test-Path $script:CylPersistDir)) {
+        New-Item -ItemType Directory -Path $script:CylPersistDir -Force | Out-Null
+    }
+    $marker = [ordered]@{
+        active     = $true
+        exePath    = $ExePath
+        backupDir  = $BackupDir
+        appliedUtc = (Get-Date).ToUniversalTime().ToString('o')
+        note       = 'Mac-shell stays until .\scripts\restore.ps1 — reboot must not undo it.'
+    }
+    $marker | ConvertTo-Json -Depth 4 | Set-Content -Path $script:CylPersistMarker -Encoding UTF8
+    Write-Step "Persist marker: $script:CylPersistMarker"
+}
+
+function Clear-MacShellPersistMarker {
+    if (Test-Path $script:CylPersistMarker) {
+        Remove-Item -Path $script:CylPersistMarker -Force -ErrorAction SilentlyContinue
+        Write-Step "Persist marker cleared."
+    }
+}
+
+function Test-MacShellShouldPersist {
+    if (Test-Path $script:CylPersistMarker) {
+        try {
+            $m = Get-Content -Raw $script:CylPersistMarker | ConvertFrom-Json
+            if ($m.active) { return $true }
+        } catch { }
+    }
     $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-    New-ItemProperty -Path $run -Name $script:CylMacDockRunName -PropertyType String -Value "`"$ExePath`"" -Force | Out-Null
-    Write-Step "Autostart enabled: $script:CylMacDockRunName"
+    foreach ($name in @($script:CylMacDockRunName, $script:CylMacDockNativeRunName)) {
+        if (Get-ItemProperty -Path $run -Name $name -ErrorAction SilentlyContinue) { return $true }
+    }
+    return $false
+}
+
+function Enable-MacDockAutostart {
+    <#
+    .SYNOPSIS
+      Make MacDock survive reboot/sign-in until restore.ps1.
+      Silent MacDock /S leaves start-at-login OFF — this turns persistence back on.
+    #>
+    param(
+        [Parameter(Mandatory)][string]$ExePath,
+        [string]$BackupDir
+    )
+    if (-not (Test-Path $ExePath)) {
+        throw "Cannot enable MacDock autostart; exe missing: $ExePath"
+    }
+
+    $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+    $quoted = "`"$ExePath`""
+    foreach ($name in @($script:CylMacDockNativeRunName, $script:CylMacDockRunName)) {
+        New-ItemProperty -Path $run -Name $name -PropertyType String -Value $quoted -Force | Out-Null
+        Set-StartupApprovedEnabled -RunValueName $name
+    }
+    Write-Step "HKCU Run autostart enabled (MacDock + CleanYourLaptop-MacDock)"
+
+    Set-MacDockStartupShortcut -ExePath $ExePath
+    Register-MacShellLogonTask -ExePath $ExePath
+    Save-MacShellPersistMarker -ExePath $ExePath -BackupDir $BackupDir
+
+    # Verify the important Run values landed in the real HKCU hive
+    $ok = $true
+    foreach ($name in @($script:CylMacDockNativeRunName, $script:CylMacDockRunName)) {
+        $v = (Get-ItemProperty -Path $run -Name $name -ErrorAction SilentlyContinue).$name
+        if (-not $v) { $ok = $false; Write-Warning "Autostart Run value missing after write: $name" }
+    }
+    if ($ok) {
+        Write-Step "Mac-shell will return after reboot until you run .\scripts\restore.ps1"
+    }
 }
 
 function Disable-MacDockAutostart {
     $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-    if (Get-ItemProperty -Path $run -Name $script:CylMacDockRunName -ErrorAction SilentlyContinue) {
-        Remove-ItemProperty -Path $run -Name $script:CylMacDockRunName -ErrorAction SilentlyContinue
-        Write-Step "Autostart removed: $script:CylMacDockRunName"
+    foreach ($name in @($script:CylMacDockRunName, $script:CylMacDockNativeRunName)) {
+        if (Get-ItemProperty -Path $run -Name $name -ErrorAction SilentlyContinue) {
+            Remove-ItemProperty -Path $run -Name $name -ErrorAction SilentlyContinue
+            Write-Step "Autostart removed: $name"
+        }
+        Remove-StartupApprovedEntry -RunValueName $name
     }
+    Remove-MacDockStartupShortcut
+    Unregister-MacShellLogonTask
+    Clear-MacShellPersistMarker
 }
 
 function Uninstall-MacDockShell {

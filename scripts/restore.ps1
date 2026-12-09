@@ -45,7 +45,20 @@ if (-not $isAdmin) {
 Write-Step "Restoring from $BackupDir"
 
 # Undo Mac-shell first (quit dock, remove autostart/install, restore taskbar)
+# Always clear persistence (Run keys / Startup lnk / logon task / marker), even if state json is missing.
 $macStateObj = Read-MacShellState -BackupDir $BackupDir
+if (-not $macStateObj) {
+    # Search newer→older backups for mac-shell-state (partial applies sometimes used a different backup id)
+    $root = Get-BackupsRoot
+    $dirs = Get-ChildItem -Path $root -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending
+    foreach ($d in $dirs) {
+        $macStateObj = Read-MacShellState -BackupDir $d.FullName
+        if ($macStateObj) {
+            Write-Step "Using mac-shell-state from backup $($d.Name)"
+            break
+        }
+    }
+}
 if ($macStateObj) {
     Write-Step "Mac-shell state found — reversing MacDock + taskbar..."
     $macState = Convert-MacShellStateToHashtable -StateObj $macStateObj
@@ -59,8 +72,12 @@ if ($macStateObj) {
     }
     Restore-WindowsTaskbarFromMacShell -TaskbarState $macState.taskbar
 } else {
-    # Still clear our autostart marker if present from a partial run
+    Write-Step "No mac-shell-state.json — clearing persistence + stopping MacDock if present..."
+    Stop-MacDockShell
     Disable-MacDockAutostart
+    if (Find-MacDockExe) {
+        Uninstall-MacDockShell -RemoveInstallDir
+    }
 }
 
 # Undo adblock (browser policies + DNS) if recorded

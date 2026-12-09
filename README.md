@@ -31,7 +31,7 @@ Inspired by [CleanYourTV / tv-vibehack](https://github.com/Gathin23/cleanyourtv)
 | **Quiet Windows** | Turns off Start / Lock / Settings suggestion ads, tips, and silent junk installs |
 | **Faster feel** | Snappier menus/animations + startup visibility |
 | **OEM cleanup** | Per-brand checklists (Dell, HP, Lenovo, ASUS, Acer, MSI, Samsung, LG, Surface) — ask before remove |
-| **Full undo** | `restore.ps1` brings back settings, desktop icons, wallpaper, taskbar, and uninstalls MacDock/adblock policies we applied |
+| **Full undo** | `restore.ps1` brings back settings, desktop icons, wallpaper, taskbar, and uninstalls MacDock/adblock policies we applied. Mac-shell **survives reboot** until you restore — it does not undo itself |
 
 > Not a real MacBook and not “zero ads on every app forever.” It *feels* like the viral TV makeover: dramatic UI + quieter system + browser YouTube relief — reversible.
 

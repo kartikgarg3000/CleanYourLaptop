@@ -66,9 +66,11 @@ $taskbarState = Hide-WindowsTaskbarForMacShell
 
 $autostart = -not $NoAutostart
 if ($autostart) {
-    Enable-MacDockAutostart -ExePath $install.exePath
+    # Critical: MacDock /S leaves start-at-login OFF. Without this, reboot looks like stock Windows.
+    Enable-MacDockAutostart -ExePath $install.exePath -BackupDir $backupDir
 } else {
     Disable-MacDockAutostart
+    Write-Warning "Autostart disabled (-NoAutostart). Mac look will NOT survive reboot."
 }
 
 Start-MacDockShell -ExePath $install.exePath
@@ -85,6 +87,7 @@ $shellState = [ordered]@{
     taskbar         = $taskbarState
     appliedUtc      = (Get-Date).ToUniversalTime().ToString('o')
     engine          = 'gadgetcue/MacDock'
+    persistsUntilRestore = $autostart
 }
 Save-MacShellState -BackupDir $backupDir -State $shellState
 
@@ -100,14 +103,15 @@ You should see:
   • Windows taskbar auto-hidden
   • Dark theme polish
 
-Not real macOS. No Apple fonts/icons shipped by this repo.
-Quit MacDock or run restore to get a normal Windows taskbar back.
+Persists across reboot / shutdown (start at sign-in ON).
+It does NOT undo itself. Only restore undoes it:
 
-Restore:
-  .\scripts\restore.ps1 -BackupDir "$backupDir"
+  .\scripts\restore.ps1
+
+Not real macOS. No Apple fonts/icons shipped by this repo.
 "@
 
 Write-Host ""
 Write-Host "Mac-shell applied. Look for the MacDock menu bar + dock." -ForegroundColor Green
-Write-Host "If the dock is missing, open: $($install.exePath)" -ForegroundColor Yellow
-Write-Host "Restore anytime: .\scripts\restore.ps1" -ForegroundColor Cyan
+Write-Host "This survives reboot until you restore. Undo: .\scripts\restore.ps1" -ForegroundColor Cyan
+Write-Host "If the dock is missing now, open: $($install.exePath)" -ForegroundColor Yellow
