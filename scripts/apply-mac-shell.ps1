@@ -64,16 +64,18 @@ $install = Install-MacDockShell -DownloadDir $downloadDir -SkipIfPresent:$SkipIf
 Write-Step "Configuring Windows taskbar for MacDock..."
 $taskbarState = Hide-WindowsTaskbarForMacShell
 
+Start-MacDockShell -ExePath $install.exePath
+
 $autostart = -not $NoAutostart
 if ($autostart) {
-    # Critical: MacDock /S leaves start-at-login OFF. Without this, reboot looks like stock Windows.
+    # Critical: MacDock /S leaves start-at-login OFF. Also MacDock may clear its own "MacDock"
+    # Run key when it starts with login-start disabled — so enable AFTER start, using our .cmd launcher.
+    Start-Sleep -Seconds 2
     Enable-MacDockAutostart -ExePath $install.exePath -BackupDir $backupDir
 } else {
     Disable-MacDockAutostart
     Write-Warning "Autostart disabled (-NoAutostart). Mac look will NOT survive reboot."
 }
-
-Start-MacDockShell -ExePath $install.exePath
 
 $shellState = [ordered]@{
     installedByUs = $true

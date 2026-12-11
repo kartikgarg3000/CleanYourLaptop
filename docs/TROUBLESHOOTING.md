@@ -52,15 +52,17 @@ Correct — Mac-ish is light polish only. For a visible Mac-style desktop, use:
 
 ## Mac-shell: looks like Windows again after reboot
 
-Silent MacDock install leaves **start at sign-in OFF**. CleanYourLaptop turns persistence back on (Run keys + Startup shortcut + logon task). If reboot still drops the Mac look:
+Silent MacDock install leaves **start at sign-in OFF**, and MacDock may clear its own Run key. CleanYourLaptop installs a small launcher at `%LOCALAPPDATA%\CleanYourLaptop\start-mac-shell.cmd` plus Startup shortcut + logon task.
+
+If reboot still drops the Mac look, re-enable (no Windows Update needed):
 
 ```powershell
 .\scripts\ensure-mac-shell.ps1
-# or re-apply (keeps install if already present):
+# or:
 .\scripts\apply-mac-shell.ps1 -IApproveMacShellDownload -SkipIfMacDockPresent
 ```
 
-Check Task Manager → Startup apps → **MacDock** / **CleanYourLaptop-MacDock** are **Enabled**.
+Check Task Manager → Startup apps → **CleanYourLaptop-MacDock** is **Enabled**.
 
 Mac-shell stays until you undo it on purpose:
 
