@@ -14,11 +14,8 @@ Inspired by [CleanYourTV / tv-vibehack](https://github.com/Gathin23/cleanyourtv)
 </p>
 
 <p align="center">
-  <img src="docs/images/before.jpg" alt="Before: stock Windows 11" width="48%" />
-  <img src="docs/images/after.png" alt="After: Mac-style CleanYourLaptop" width="48%" />
+  <img src="docs/images/before-after.jpg" alt="Before stock Windows → After Mac-style CleanYourLaptop" width="100%" />
 </p>
-
-<p align="center"><b>Before</b> stock Windows &nbsp;&nbsp;→&nbsp;&nbsp; <b>After</b> Mac-style shell, clean desktop, dark wallpaper</p>
 
 ---
 
@@ -148,8 +145,7 @@ PROMPT.md                 ← paste into your coding assistant
 README.md
 LICENSE
 assets/wallpapers/        ← default mac-style wallpaper (not Apple’s)
-docs/images/before.jpg    ← stock Windows
-docs/images/after.png     ← Mac-style result
+docs/images/before-after.jpg ← before → after Mac-style result
 docs/oem/                 ← brand bloat checklists
 profiles/                 ← clean, fast, mac-ish, mac-shell, adblock
 scripts/                  ← backup, apply-*, restore, helpers
